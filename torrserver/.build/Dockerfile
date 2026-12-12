@@ -3,19 +3,20 @@ ARG BUILD_ARCH
 ARG BUILD_TYPE=release
 
 ### FRONT BUILD START ###
-FROM --platform=$BUILDPLATFORM node:16-alpine AS front
+FROM --platform=$BUILDPLATFORM node:20-alpine AS front
 COPY ./src/web /app
 WORKDIR /app
 
 # Environment variables
 ENV REACT_APP_SERVER_HOST="."
+ENV NODE_OPTIONS=--openssl-legacy-provider
 
 RUN yarn install && yarn run build
 ### FRONT BUILD END ###
 
 
 ### BUILD TORRSERVER MULTIARCH START ###
-FROM --platform=$BUILDPLATFORM golang:1.26.4-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.1-alpine AS builder
 
 COPY ./src /opt/src
 COPY --from=front /app/build /opt/src/web/build
