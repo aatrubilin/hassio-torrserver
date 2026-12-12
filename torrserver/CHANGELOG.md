@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.6-MatriX.152 [2026-12-12]
+
+### ✨ New features
+
+- 🕶 Upgraded TorrServer to **MatriX.152** (changes: [MatriX.152](https://github.com/YouROK/TorrServer/releases/tag/MatriX.152))
+
 ## 2.0.5-MatriX.147 [2026-10-20]
 
 ### ✨ New features
